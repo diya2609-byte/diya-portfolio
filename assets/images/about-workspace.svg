@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bgGlow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 220) rotate(50) scale(340)">
+      <stop stop-color="#7C3AED" stop-opacity="0.38" />
+      <stop offset="1" stop-color="#050508" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 520) rotate(130) scale(310)">
+      <stop stop-color="#22D3EE" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#050508" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="neonBorder" x1="60" y1="120" x2="540" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A855F7" />
+      <stop offset="0.5" stop-color="#3B82F6" />
+      <stop offset="1" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="screenBg" x1="70" y1="140" x2="530" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1020" />
+      <stop offset="1" stop-color="#070912" />
+    </linearGradient>
+    <linearGradient id="deskGrad" x1="40" y1="540" x2="560" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#131627" />
+      <stop offset="1" stop-color="#080A12" />
+    </linearGradient>
+    <filter id="blurGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+  </defs>
+
+  <!-- Deep Obsidian Backdrop -->
+  <rect width="600" height="800" fill="#06070D" />
+  <rect width="600" height="800" fill="url(#bgGlow1)" />
+  <rect width="600" height="800" fill="url(#bgGlow2)" />
+
+  <!-- Subtle Perspective Grid -->
+  <g opacity="0.16" stroke="#64748B" stroke-width="0.7">
+    <path d="M0 100H600M0 180H600M0 260H600M0 340H600M0 420H600M0 500H600M0 580H600M0 660H600" />
+    <path d="M75 0V800M150 0V800M225 0V800M300 0V800M375 0V800M450 0V800M525 0V800" />
+  </g>
+
+  <!-- Monitor Backlight Halo -->
+  <rect x="85" y="160" width="430" height="270" rx="22" fill="url(#neonBorder)" opacity="0.22" filter="url(#blurGlow)" />
+
+  <!-- Monitor Stand -->
+  <path d="M275 445H325L340 545H260L275 445Z" fill="#111424" stroke="rgba(255,255,255,0.12)" />
+  <rect x="215" y="542" width="170" height="12" rx="6" fill="#181C30" stroke="url(#neonBorder)" stroke-opacity="0.45" />
+
+  <!-- Ultrawide Curved Glass Monitor -->
+  <rect x="54" y="135" width="492" height="315" rx="20" fill="url(#screenBg)" stroke="url(#neonBorder)" stroke-width="2" />
+  <rect x="66" y="147" width="468" height="291" rx="14" fill="#080B14" stroke="rgba(255,255,255,0.06)" />
+
+  <!-- Window Controls & Tabs -->
+  <circle cx="88" cy="167" r="5" fill="#F43F5E" />
+  <circle cx="105" cy="167" r="5" fill="#F59E0B" />
+  <circle cx="122" cy="167" r="5" fill="#10B981" />
+  <rect x="148" y="159" width="120" height="16" rx="6" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.35)" />
+  <rect x="278" y="159" width="96" height="16" rx="6" fill="rgba(255,255,255,0.04)" />
+
+  <!-- Left Sidebar in IDE -->
+  <rect x="78" y="190" width="84" height="234" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.05)" />
+  <rect x="90" y="206" width="52" height="7" rx="3.5" fill="#A855F7" opacity="0.7" />
+  <rect x="90" y="224" width="60" height="6" rx="3" fill="#475569" />
+  <rect x="90" y="240" width="44" height="6" rx="3" fill="#22D3EE" opacity="0.75" />
+  <rect x="90" y="256" width="56" height="6" rx="3" fill="#475569" />
+  <rect x="90" y="272" width="48" height="6" rx="3" fill="#475569" />
+  <rect x="90" y="288" width="60" height="6" rx="3" fill="#3B82F6" opacity="0.7" />
+
+  <!-- Code Editor Pane -->
+  <rect x="174" y="190" width="210" height="234" rx="10" fill="rgba(15,18,32,0.75)" stroke="rgba(255,255,255,0.06)" />
+  <g stroke-linecap="round">
+    <rect x="190" y="208" width="64" height="7" rx="3.5" fill="#C084FC" />
+    <rect x="262" y="208" width="48" height="7" rx="3.5" fill="#22D3EE" />
+    <rect x="204" y="226" width="86" height="7" rx="3.5" fill="#3B82F6" />
+    <rect x="298" y="226" width="52" height="7" rx="3.5" fill="#94A3B8" opacity="0.55" />
+    <rect x="204" y="244" width="110" height="7" rx="3.5" fill="#E2E8F0" opacity="0.7" />
+    <rect x="218" y="262" width="74" height="7" rx="3.5" fill="#22D3EE" />
+    <rect x="300" y="262" width="44" height="7" rx="3.5" fill="#A855F7" />
+    <rect x="218" y="280" width="132" height="7" rx="3.5" fill="#64748B" opacity="0.6" />
+    <rect x="204" y="298" width="90" height="7" rx="3.5" fill="#34D399" opacity="0.8" />
+    <rect x="190" y="316" width="58" height="7" rx="3.5" fill="#C084FC" />
+    <rect x="190" y="344" width="116" height="7" rx="3.5" fill="#3B82F6" opacity="0.85" />
+    <rect x="204" y="362" width="144" height="7" rx="3.5" fill="#94A3B8" opacity="0.55" />
+    <rect x="204" y="380" width="96" height="7" rx="3.5" fill="#22D3EE" opacity="0.85" />
+  </g>
+
+  <!-- Live UI Preview Pane inside Monitor -->
+  <rect x="396" y="190" width="124" height="234" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(34,211,238,0.22)" />
+  <circle cx="458" cy="246" r="28" stroke="url(#neonBorder)" stroke-width="3" fill="rgba(168,85,247,0.12)" />
+  <circle cx="458" cy="246" r="14" fill="#22D3EE" opacity="0.35" />
+  <rect x="412" y="292" width="92" height="10" rx="5" fill="rgba(255,255,255,0.12)" />
+  <rect x="424" y="310" width="68" height="7" rx="3.5" fill="rgba(255,255,255,0.08)" />
+  <!-- Mini Sparkline Chart -->
+  <path d="M412 385L432 365L450 374L472 346L492 355L506 335" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M412 398L434 384L454 390L478 368L506 360" stroke="#A855F7" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Floating Holo Telemetry Card Top Right -->
+  <g transform="translate(382 68)">
+    <rect width="166" height="58" rx="14" fill="rgba(13,16,30,0.9)" stroke="rgba(168,85,247,0.45)" />
+    <circle cx="24" cy="29" r="9" fill="#10B981" opacity="0.25" />
+    <circle cx="24" cy="29" r="4" fill="#10B981" />
+    <rect x="44" y="18" width="92" height="8" rx="4" fill="#E2E8F0" opacity="0.85" />
+    <rect x="44" y="33" width="64" height="6" rx="3" fill="#22D3EE" opacity="0.8" />
+  </g>
+
+  <!-- Minimalist Desk Surface & Mechanical Keyboard -->
+  <path d="M0 558L600 558V800H0V558Z" fill="url(#deskGrad)" />
+  <line x1="0" y1="558" x2="600" y2="558" stroke="url(#neonBorder)" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Mechanical Keyboard Perspective -->
+  <polygon points="150,590 450,590 478,668 122,668" fill="#111526" stroke="url(#neonBorder)" stroke-width="1.5" stroke-opacity="0.6" />
+  <g fill="rgba(255,255,255,0.12)">
+    <rect x="164" y="602" width="22" height="10" rx="2" />
+    <rect x="192" y="602" width="22" height="10" rx="2" />
+    <rect x="220" y="602" width="22" height="10" rx="2" />
+    <rect x="248" y="602" width="22" height="10" rx="2" />
+    <rect x="276" y="602" width="22" height="10" rx="2" />
+    <rect x="304" y="602" width="22" height="10" rx="2" />
+    <rect x="332" y="602" width="22" height="10" rx="2" />
+    <rect x="360" y="602" width="22" height="10" rx="2" />
+    <rect x="388" y="602" width="46" height="10" rx="2" fill="rgba(168,85,247,0.45)" />
+
+    <rect x="156" y="618" width="32" height="10" rx="2" fill="rgba(34,211,238,0.4)" />
+    <rect x="194" y="618" width="22" height="10" rx="2" />
+    <rect x="222" y="618" width="22" height="10" rx="2" />
+    <rect x="250" y="618" width="22" height="10" rx="2" />
+    <rect x="278" y="618" width="22" height="10" rx="2" />
+    <rect x="306" y="618" width="22" height="10" rx="2" />
+    <rect x="334" y="618" width="22" height="10" rx="2" />
+    <rect x="362" y="618" width="22" height="10" rx="2" />
+    <rect x="390" y="618" width="52" height="10" rx="2" />
+
+    <rect x="148" y="636" width="54" height="11" rx="2" />
+    <rect x="210" y="636" width="166" height="11" rx="3" fill="url(#neonBorder)" opacity="0.55" />
+    <rect x="384" y="636" width="66" height="11" rx="2" />
+  </g>
+
+  <!-- Sleek Wireless Mouse -->
+  <rect x="502" y="596" width="42" height="68" rx="21" fill="#13172B" stroke="rgba(34,211,238,0.5)" stroke-width="1.4" />
+  <rect x="521" y="608" width="4" height="14" rx="2" fill="#22D3EE" />
+</svg>
