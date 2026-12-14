@@ -14,10 +14,12 @@
 
   --bone: #f5efea;
   --rose-ash: #c2aeb1;
-  --muted: #8a7377;
+  --muted: #a08a8e;
 
   --crimson: #d92b3a;
   --crimson-deep: #9e1b28;
+  /* Crimson tint that clears 4.5:1 for small text on the dark surfaces. */
+  --crimson-ink: #e8525f;
   --crimson-glow: rgba(217, 43, 58, 0.28);
   --emerald: #10b981;
   --rose-err: #fb7185;
@@ -86,6 +88,28 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: var(--bone);
+  color: var(--bg-void);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 ul,
@@ -380,8 +404,8 @@ ol {
 }
 
 .btn-primary:hover {
-  background: #e83847;
-  border-color: #e83847;
+  background: #c2202f;
+  border-color: #c2202f;
   transform: translateY(-2px);
 }
 
@@ -611,8 +635,8 @@ ol {
   height: 8px;
   border-radius: 50%;
   background: var(--crimson);
-  box-shadow: 0 0 0 0 rgba(217, 43, 58, 0.65);
-  animation: pulseGlow 2.2s infinite;
+  /* Static indicator: this status is not live data, so it should not pulse. */
+  box-shadow: 0 0 0 3px rgba(217, 43, 58, 0.16);
 }
 
 .hero-socials {
@@ -984,7 +1008,7 @@ ol {
 }
 
 .project-link.link-demo {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 /* ==========================================================================
@@ -1104,7 +1128,7 @@ ol {
 .skill-percent {
   font-size: 0.86rem;
   font-weight: 700;
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .skill-card h3 {
@@ -1315,7 +1339,7 @@ ol {
 }
 
 .copy-email-btn:hover {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .social-heading {
@@ -1390,7 +1414,8 @@ ol {
 
 .form-group input:focus,
 .form-group textarea:focus {
-  outline: none;
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
   border-color: var(--crimson);
   box-shadow: 0 0 0 3px rgba(217, 43, 58, 0.16);
 }
@@ -1424,6 +1449,14 @@ ol {
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
   color: #a7f3d0;
+}
+
+.form-feedback.info {
+  display: block;
+  padding: 0.85rem 1rem;
+  background: rgba(217, 43, 58, 0.1);
+  border: 1px solid var(--rule-crimson);
+  color: var(--bone);
 }
 
 /* ==========================================================================
@@ -1682,12 +1715,6 @@ ol {
 @keyframes heroEnter {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes pulseGlow {
-  0% { box-shadow: 0 0 0 0 rgba(217, 43, 58, 0.65); }
-  70% { box-shadow: 0 0 0 9px rgba(217, 43, 58, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(217, 43, 58, 0); }
 }
 
 @keyframes blinkCursor {

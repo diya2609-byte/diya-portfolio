@@ -36,10 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
       finishPreloader();
     });
 
-    setTimeout(() => {
+    if (prefersReducedMotion) {
       clearInterval(loaderTimer);
       finishPreloader();
-    }, 1200);
+    } else {
+      setTimeout(() => {
+        clearInterval(loaderTimer);
+        finishPreloader();
+      }, 1200);
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -491,16 +496,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalGithub = document.getElementById('modal-github');
   const modalLive = document.getElementById('modal-live');
 
+  let lastFocusedElement = null;
+
   function closeProjectModal() {
     if (!modal || !modal.classList.contains('open')) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
   }
 
   const openProjectModal = (projectId) => {
     const data = projectCatalog[projectId];
     if (!data || !modal) return;
+
+    lastFocusedElement = document.activeElement;
 
     modalImage.src = data.image;
     modalImage.alt = `${data.title} preview`;
@@ -512,10 +525,13 @@ document.addEventListener('DOMContentLoaded', () => {
     modalTags.innerHTML = data.tags.map((tag) => `<span>${tag}</span>`).join('');
     modalGithub.href = data.github;
     modalLive.href = data.live;
+    /* Hide the demo action until a real deployed URL exists. */
+    modalLive.hidden = !data.live || data.live === '#projects';
 
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
+    if (modalClose) modalClose.focus();
   };
 
   document.querySelectorAll('.project-preview-btn').forEach((btn) => {
@@ -524,12 +540,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (modalClose) modalClose.addEventListener('click', closeProjectModal);
   if (modalBackdrop) modalBackdrop.addEventListener('click', closeProjectModal);
+
+  if (modal) {
+    modal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusable = Array.from(
+        modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.hidden && el.offsetParent !== null);
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   if (modalLive) {
     modalLive.addEventListener('click', (e) => {
       if (modalLive.getAttribute('href') === '#projects') {
         e.preventDefault();
         closeProjectModal();
-        showToast('Add your deployed live URL in js/script.js when ready.');
+        showToast('Live demo is not published yet.');
       }
     });
   }
@@ -537,15 +575,16 @@ document.addEventListener('DOMContentLoaded', () => {
   /* --------------------------------------------------------------------------
      11. CONTACT FORM, COPY EMAIL & RESUME FEEDBACK
      -------------------------------------------------------------------------- */
+  const contactEmail = 'divyadharshini.dev@example.com';
+
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
-      const email = 'divyadharshini.dev@example.com';
       try {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(contactEmail);
         showToast('Email copied');
       } catch {
-        showToast(email);
+        showToast(contactEmail);
       }
     });
   }
@@ -565,7 +604,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const errEmail = document.getElementById('error-email');
     const errMsg = document.getElementById('error-message');
     const feedback = document.getElementById('form-feedback');
-    const submitBtn = document.getElementById('contact-submit');
 
     const setFieldError = (input, errEl, message) => {
       if (!input || !errEl) return;
@@ -617,18 +655,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!validateForm()) return;
 
-      const btnText = submitBtn.querySelector('.btn-text');
-      submitBtn.disabled = true;
-      if (btnText) btnText.textContent = 'Sending message...';
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = msgInput.value.trim();
+      const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+      const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`);
 
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        if (btnText) btnText.textContent = 'Send message';
-        feedback.className = 'form-feedback success';
-        feedback.textContent = 'Message sent. Thank you for reaching out.';
-        showToast('Message sent');
-        contactForm.reset();
-      }, 500);
+      feedback.className = 'form-feedback info';
+      feedback.textContent = 'Opening your email app with this message — send it from there to reach me.';
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
     });
   }
 
