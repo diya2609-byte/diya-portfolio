@@ -1,29 +1,28 @@
-# Deploy to Cloudflare Pages
+# Deploy to Cloudflare Workers
 
-This is a static HTML, CSS, and JavaScript site. It has no build step; its
-publish directory is the repository root, which contains `index.html`.
+This is a static HTML, CSS, and JavaScript site with no build step. The Cloudflare
+Worker serves the repository root as static assets, with internal project files
+excluded by `.assetsignore`.
 
-## Git integration
+## Workers Builds
 
-When importing the repository in Cloudflare Pages, use:
+The existing `portfolio` Worker should use these build settings:
 
-- **Framework preset:** None
-- **Build command:** `exit 0`
-- **Build output directory:** `.`
-- **Root directory:** Leave at the repository root
-- **Production branch:** Select the branch you want to publish
+- **Root directory:** `/`
+- **Build command:** None
+- **Deploy command:** `npx wrangler deploy`
+- **Production branch:** `main`
+
+The `wrangler.jsonc` file configures Workers Static Assets. Do not use the Pages
+build output setting for this Worker.
+
+The source repository must not contain unresolved Git submodules. The
+`portfolio` submodule entry that caused Cloudflare's clone step to fail has
+been removed.
 
 ## Wrangler CLI
 
-The included `wrangler.jsonc` sets the Pages output directory to the repository
-root. Authenticate and create a Pages project named `portfolio` if you do not
-already have one, then deploy:
-
 ```sh
 npx wrangler login
-npx wrangler pages project create portfolio
-npx wrangler pages deploy .
+npx wrangler deploy
 ```
-
-If the project already exists, skip the create command. The project name used
-by Wrangler must match the existing Pages project name.

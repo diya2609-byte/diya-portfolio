@@ -1,0 +1,6 @@
+.git/
+.impeccable/
+.assetsignore
+CLOUDFLARE.md
+PRODUCT.md
+wrangler.jsonc
