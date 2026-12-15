@@ -42,7 +42,7 @@ Undecided:
 - The real project set: descriptions, screenshots, GitHub repositories, and demo URLs.
 - Real email, GitHub, LinkedIn, and X URLs.
 - A real resume PDF.
-- Hosting, deployment target, and domain.
+- Custom domain.
 
 ## Brand Commitments
 
@@ -57,6 +57,7 @@ Undecided:
 - Project imagery at `assets/images/project-1.jpg` … `project-4.jpg` and `assets/images/about-workspace.svg`; generic placeholder visuals, not real screenshots.
 - Site copy describing three projects with stack and tooling detail; illustrative, not verified evidence.
 - No testimonials, case studies, employer references, metrics, or certification documents exist in the repo.
+- Cloudflare Pages is the deployment target; see `CLOUDFLARE.md` for the static-site settings.
 
 Absences future work must not fabricate: real project repositories and demos, real contact identity, employer references, quantified results.
 
